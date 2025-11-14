@@ -1,1 +1,364 @@
-console.log('Happy developing ✨')
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gestión de Proyectos</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      overflow: hidden;
+    }
+
+    .slide-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .slide {
+      min-width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    h2 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .subtitle {
+      font-size: 1.5em;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .date {
+      font-size: 1.2em;
+      opacity: 0.8;
+      margin-top: 20px;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .content-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px 60px;
+      max-width: 900px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      animation: fadeIn 0.8s ease-out 0.3s both;
+    }
+
+    .bullet-list {
+      text-align: left;
+      font-size: 1.3em;
+      line-height: 2;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      margin: 20px 0;
+      padding-left: 40px;
+      position: relative;
+      animation: slideInLeft 0.6s ease-out both;
+    }
+
+    .bullet-list li:nth-child(1) { animation-delay: 0.1s; }
+    .bullet-list li:nth-child(2) { animation-delay: 0.2s; }
+    .bullet-list li:nth-child(3) { animation-delay: 0.3s; }
+    .bullet-list li:nth-child(4) { animation-delay: 0.4s; }
+    .bullet-list li:nth-child(5) { animation-delay: 0.5s; }
+
+    .bullet-list li:before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #ffd700;
+      font-size: 1.5em;
+    }
+
+    .highlight {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .navigation {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      gap: 15px;
+      z-index: 1000;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid white;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .slide-counter {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      color: white;
+      font-size: 1.2em;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .tech-stack {
+      display: flex;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tech-item {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 15px 30px;
+      border-radius: 15px;
+      font-size: 1.2em;
+      animation: fadeIn 0.8s ease-out both;
+    }
+
+    .tech-item:nth-child(1) { animation-delay: 0.2s; }
+    .tech-item:nth-child(2) { animation-delay: 0.3s; }
+    .tech-item:nth-child(3) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+<div class="slide-container" id="slideContainer">
+  <!-- Slide 1: Portada -->
+  <div class="slide">
+    <h1>SISTEMA DE GESTIÓN<br>DE PROYECTOS</h1>
+    <p class="subtitle">Desarrollo de Aplicaciones de Escritorio</p>
+    <div class="date">📅 13 de Noviembre, 2025</div>
+  </div>
+
+  <!-- Slide 2: Introducción -->
+  <div class="slide">
+    <h2>Introducción</h2>
+    <div class="content-box">
+      <ul class="bullet-list">
+        <li><span class="highlight">Problema:</span> Falta de herramientas accesibles para gestión de proyectos</li>
+        <li><span class="highlight">Solución:</span> Aplicación de escritorio en Python</li>
+        <li><span class="highlight">Público:</span> Usuarios con y sin experiencia</li>
+        <li><span class="highlight">Beneficio:</span> Interfaz intuitiva y flujo de trabajo eficiente</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 3: Objetivos -->
+  <div class="slide">
+    <h2>Objetivos</h2>
+    <div class="content-box">
+      <h3 style="color: #ffd700; margin-bottom: 30px; font-size: 1.8em;">General</h3>
+      <p style="font-size: 1.3em; margin-bottom: 40px;">Desarrollar una aplicación completa de gestión de proyectos con interfaz intuitiva</p>
+
+      <h3 style="color: #ffd700; margin-bottom: 30px; font-size: 1.8em;">Específicos</h3>
+      <ul class="bullet-list">
+        <li>Sistema completo: registro, consulta y modificación</li>
+        <li>Validación de datos y generación de reportes</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 4: Tecnologías -->
+  <div class="slide">
+    <h2>Tecnologías Implementadas</h2>
+    <div class="content-box">
+      <div class="tech-stack">
+        <div class="tech-item">🐍 Python</div>
+        <div class="tech-item">🗄️ SQL Server</div>
+        <div class="tech-item">🎨 Interfaz Gráfica</div>
+      </div>
+      <ul class="bullet-list" style="margin-top: 40px;">
+        <li>Formularios personalizados</li>
+        <li>ComboBox para categorías</li>
+        <li>Validación de datos</li>
+        <li>Almacenamiento confiable y escalable</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 5: Funcionalidades Clave -->
+  <div class="slide">
+    <h2>Funcionalidades Clave</h2>
+    <div class="content-box">
+      <ul class="bullet-list">
+        <li><span class="highlight">Menú Principal:</span> Intuitivo y fácil acceso</li>
+        <li><span class="highlight">Gestión:</span> Proyectos, tareas y reportes</li>
+        <li><span class="highlight">Validaciones:</span> Datos correctos y formato adecuado</li>
+        <li><span class="highlight">Reportes:</span> Información clara del progreso</li>
+        <li><span class="highlight">Personalización:</span> Apariencia agradable</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 6: Importancia -->
+  <div class="slide">
+    <h2>Importancia del Proyecto</h2>
+    <div class="content-box">
+      <ul class="bullet-list">
+        <li><span class="highlight">Eficiencia:</span> Planificación detallada desde el inicio</li>
+        <li><span class="highlight">Monitoreo:</span> Visión clara del avance</li>
+        <li><span class="highlight">Colaboración:</span> Trabajo en equipo productivo</li>
+        <li><span class="highlight">Decisiones:</span> Información valiosa para análisis</li>
+        <li><span class="highlight">Transparencia:</span> Estado visible para todos</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 7: Cierre -->
+  <div class="slide">
+    <h1>¡Gracias!</h1>
+    <p class="subtitle">Sistema de Gestión de Proyectos</p>
+    <p style="font-size: 1.5em; margin-top: 30px; opacity: 0.9;">
+      Una solución integral para la gestión<br>
+      moderna de proyectos
+    </p>
+  </div>
+</div>
+
+<div class="slide-counter" id="slideCounter">1 / 7</div>
+
+<div class="navigation">
+  <button class="nav-btn" onclick="prevSlide()">← Anterior</button>
+  <button class="nav-btn" onclick="nextSlide()">Siguiente →</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 7;
+
+  function updateSlide() {
+    const container = document.getElementById('slideContainer');
+    container.style.transform = `translateX(-${currentSlide * 100}vw)`;
+    document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+  }
+
+  function nextSlide() {
+    if (currentSlide < totalSlides - 1) {
+      currentSlide++;
+      updateSlide();
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateSlide();
+    }
+  }
+
+  // Navegación con teclado
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      prevSlide();
+    }
+  });
+
+  // Navegación táctil
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+
+  document.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  });
+
+  function handleSwipe() {
+    if (touchStartX - touchEndX > 50) {
+      nextSlide();
+    }
+    if (touchEndX - touchStartX > 50) {
+      prevSlide();
+    }
+  }
+</script>
+</body>
+</html>
